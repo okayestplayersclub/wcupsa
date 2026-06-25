@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Cup Sports Academy — Building Character Through Athletics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --forest:    #1B3A2D;
+      --moss:      #2E5940;
+      --sage:      #7A9E7E;
+      --earth:     #8B6845;
+      --wheat:     #D4A96A;
+      --cream:     #F5F0E6;
+      --offwhite:  #FAF7F2;
+      --dark:      #111810;
+      --mid:       #4A5548;
+      --light:     #9EAD99;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--offwhite);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 20px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.3s, padding 0.3s;
+    }
+    nav.scrolled {
+      background: rgba(27, 58, 45, 0.97);
+      padding: 14px 48px;
+      backdrop-filter: blur(8px);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--cream);
+      letter-spacing: 0.5px;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--wheat); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: rgba(245,240,230,0.8);
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--wheat); }
+    .nav-cta {
+      background: var(--wheat);
+      color: var(--forest) !important;
+      padding: 10px 24px;
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--cream) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--forest);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 48px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 70% 40%, rgba(46,89,64,0.6) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 80%, rgba(139,104,69,0.2) 0%, transparent 50%),
+        linear-gradient(160deg, #0d2218 0%, #1B3A2D 50%, #243d2e 100%);
+    }
+    .hero-texture {
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.015) 2px, rgba(255,255,255,0.015) 3px),
+        repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,0.01) 40px, rgba(255,255,255,0.01) 41px);
+    }
+    .hero-badge {
+      position: absolute;
+      top: 120px;
+      right: 48px;
+      width: 110px;
+      height: 110px;
+      border: 1px solid rgba(212,169,106,0.4);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .hero-badge-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--wheat);
+      line-height: 1;
+    }
+    .hero-badge-label {
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: rgba(212,169,106,0.7);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 820px; }
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: var(--wheat);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+    .hero-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(52px, 7vw, 96px);
+      font-weight: 900;
+      color: var(--cream);
+      line-height: 1.0;
+      margin-bottom: 32px;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: var(--wheat);
+    }
+    .hero-sub {
+      font-size: 17px;
+      color: rgba(245,240,230,0.65);
+      line-height: 1.7;
+      max-width: 520px;
+      margin-bottom: 48px;
+      font-family: 'Libre Baskerville', serif;
+      font-style: italic;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--wheat);
+      color: var(--forest);
+      padding: 16px 36px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.2s;
+      border: 2px solid var(--wheat);
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--cream); border-color: var(--cream); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--cream);
+      padding: 16px 36px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid rgba(245,240,230,0.3);
+      transition: all 0.2s;
+      display: inline-block;
+    }
+    .btn-secondary:hover { border-color: var(--wheat); color: var(--wheat); }
+    .hero-scroll {
+      position: absolute;
+      bottom: 32px;
+      right: 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(245,240,230,0.3);
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .hero-scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, rgba(212,169,106,0.5), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.1); }
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 100px 48px; }
+    .section-eyebrow {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--earth);
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+    .section-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--forest);
+      margin-bottom: 24px;
+    }
+    .section-body {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 17px;
+      line-height: 1.85;
+      color: var(--mid);
+      max-width: 580px;
+    }
+
+    /* ── STAT BAR ── */
+    .stat-bar {
+      background: var(--forest);
+      padding: 40px 48px;
+      display: flex;
+      gap: 0;
+    }
+    .stat-item {
+      flex: 1;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      padding: 0 32px;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--wheat);
+      line-height: 1;
+      display: block;
+    }
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(245,240,230,0.45);
+      margin-top: 8px;
+      display: block;
+    }
+
+    /* ── STORY SECTION ── */
+    .story-section {
+      background: var(--offwhite);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      padding: 0;
+    }
+    .story-image {
+      background: var(--moss);
+      min-height: 560px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 40px;
+    }
+    .story-image-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #1B3A2D 0%, #2E5940 60%, #3d7a52 100%);
+    }
+    .story-image-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(17,24,16,0.7) 0%, transparent 60%);
+    }
+    .story-image-text {
+      position: relative;
+      z-index: 2;
+    }
+    .story-image-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-style: italic;
+      color: var(--cream);
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+    .story-image-attr {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--wheat);
+      text-transform: uppercase;
+    }
+    .story-content {
+      padding: 80px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .story-content .section-body { margin-bottom: 20px; }
+    .story-divider {
+      width: 48px;
+      height: 2px;
+      background: var(--wheat);
+      margin: 32px 0;
+    }
+
+    /* ── PROGRAMS ── */
+    .programs-section { background: var(--cream); }
+    .programs-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 60px;
+    }
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .program-card {
+      background: var(--forest);
+      padding: 48px 36px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s;
+      text-decoration: none;
+      display: block;
+    }
+    .program-card:hover { transform: translateY(-4px); }
+    .program-card:hover .program-card-bg { opacity: 0.6; }
+    .program-card-bg {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .program-card:nth-child(1) .program-card-bg { background: linear-gradient(135deg, #2E5940, #1B3A2D); }
+    .program-card:nth-child(2) .program-card-bg { background: linear-gradient(135deg, #4a7a5a, #2E5940); }
+    .program-card:nth-child(3) .program-card-bg { background: linear-gradient(135deg, #8B6845, #5a4028); }
+    .program-card:nth-child(4) .program-card-bg { background: linear-gradient(135deg, #3d6e50, #1B3A2D); }
+    .program-card:nth-child(5) .program-card-bg { background: linear-gradient(135deg, #2E5940, #1a3828); }
+    .program-card:nth-child(6) .program-card-bg { background: linear-gradient(135deg, #6b8a5a, #3d5a2d); }
+    .program-icon {
+      font-size: 32px;
+      margin-bottom: 24px;
+      display: block;
+    }
+    .program-tag {
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--wheat);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .program-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--cream);
+      font-weight: 700;
+      margin-bottom: 16px;
+      line-height: 1.2;
+      position: relative;
+      z-index: 1;
+    }
+    .program-desc {
+      font-size: 13px;
+      color: rgba(245,240,230,0.55);
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+    }
+    .program-arrow {
+      position: absolute;
+      bottom: 32px;
+      right: 32px;
+      color: var(--wheat);
+      font-size: 20px;
+      opacity: 0;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .program-card:hover .program-arrow { opacity: 1; transform: translate(4px, -4px); }
+
+    /* ── LEGACY SECTION ── */
+    .legacy-section {
+      background: var(--dark);
+      text-align: center;
+      padding: 120px 48px;
+    }
+    .legacy-section .section-eyebrow { color: var(--wheat); }
+    .legacy-section .section-headline { color: var(--cream); margin: 0 auto 32px; }
+    .legacy-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(24px, 3.5vw, 42px);
+      font-style: italic;
+      color: rgba(245,240,230,0.75);
+      line-height: 1.5;
+      max-width: 760px;
+      margin: 0 auto 48px;
+    }
+    .legacy-quote strong { color: var(--wheat); font-style: normal; }
+    .legacy-line {
+      width: 1px;
+      height: 80px;
+      background: linear-gradient(to bottom, var(--wheat), transparent);
+      margin: 0 auto 48px;
+    }
+
+    /* ── MISSION ── */
+    .mission-section {
+      background: var(--offwhite);
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .mission-sidebar { position: sticky; top: 120px; }
+    .mission-pillars { display: flex; flex-direction: column; gap: 2px; }
+    .mission-pillar {
+      padding: 28px 32px;
+      background: var(--cream);
+      border-left: 3px solid transparent;
+      transition: all 0.2s;
+    }
+    .mission-pillar:hover { border-left-color: var(--earth); background: white; }
+    .mission-pillar-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 8px;
+    }
+    .mission-pillar-body {
+      font-size: 13px;
+      color: var(--mid);
+      line-height: 1.6;
+    }
+
+    /* ── SCHEDULE ── */
+    .schedule-section { background: var(--cream); }
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 48px;
+    }
+    .schedule-table th {
+      background: var(--forest);
+      color: var(--cream);
+      padding: 16px 24px;
+      text-align: left;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .schedule-table td {
+      padding: 16px 24px;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      font-size: 14px;
+      color: var(--mid);
+    }
+    .schedule-table tr:nth-child(even) td { background: rgba(255,255,255,0.5); }
+    .schedule-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 600;
+      border-radius: 2px;
+    }
+    .tag-soccer { background: rgba(46,89,64,0.1); color: var(--moss); }
+    .tag-nature { background: rgba(139,104,69,0.1); color: var(--earth); }
+    .tag-sports { background: rgba(122,158,126,0.15); color: #4a7a4a; }
+
+    /* ── REGISTER CTA ── */
+    .register-section {
+      background: var(--moss);
+      padding: 100px 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .register-section .section-headline { color: var(--cream); }
+    .register-section .section-eyebrow { color: var(--wheat); }
+    .register-section .section-body { color: rgba(245,240,230,0.65); }
+    .register-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(245,240,230,0.5);
+      font-weight: 600;
+    }
+    .form-input {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 14px 18px;
+      color: var(--cream);
+      font-size: 15px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-input::placeholder { color: rgba(245,240,230,0.25); }
+    .form-input:focus { border-color: var(--wheat); }
+    .form-input option { background: var(--moss); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      padding: 60px 48px 40px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      margin-bottom: 32px;
+    }
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 16px;
+    }
+    .footer-brand span { color: var(--wheat); }
+    .footer-tagline {
+      font-family: 'Libre Baskerville', serif;
+      font-style: italic;
+      font-size: 14px;
+      color: rgba(245,240,230,0.35);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    .footer-contact {
+      font-size: 13px;
+      color: rgba(245,240,230,0.4);
+      line-height: 2;
+    }
+    .footer-contact a { color: var(--wheat); text-decoration: none; }
+    .footer-col-title {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(245,240,230,0.25);
+      margin-bottom: 20px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      color: rgba(245,240,230,0.45);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--wheat); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: rgba(245,240,230,0.2);
+    }
+    .footer-est {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: rgba(212,169,106,0.3);
+      font-size: 13px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      section { padding: 72px 24px; }
+      .hero { padding: 0 24px 60px; }
+      .hero-badge { display: none; }
+      .stat-bar { flex-wrap: wrap; padding: 32px 24px; gap: 24px; }
+      .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 24px; }
+      .story-section { grid-template-columns: 1fr; }
+      .story-content { padding: 48px 24px; }
+      .programs-grid { grid-template-columns: 1fr; }
+      .programs-header { flex-direction: column; gap: 24px; align-items: flex-start; }
+      .mission-section { grid-template-columns: 1fr; gap: 40px; }
+      .mission-sidebar { position: static; }
+      .register-section { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 36px; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="#" class="nav-logo">WCUPSA <span>·</span></a>
+    <ul class="nav-links">
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#mission">Mission</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#register" class="nav-cta">Register Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-texture"></div>
+    <div class="hero-badge">
+      <span class="hero-badge-num">33</span>
+      <span class="hero-badge-label">Years of<br/>Character</span>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">World Cup Sports Academy — Southeastern Pennsylvania</p>
+      <h1 class="hero-headline">
+        Building<br/><em>Character</em><br/>Through Athletics.
+      </h1>
+      <p class="hero-sub">
+        Where the field teaches more than the game. Soccer, nature, hiking, and sport — woven together to shape young people from the inside out.
+      </p>
+      <div class="hero-actions">
+        <a href="#register" class="btn-primary">Register for 2026</a>
+        <a href="#story" class="btn-secondary">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      scroll
+    </div>
+  </section>
+
+  <!-- STAT BAR -->
+  <div class="stat-bar">
+    <div class="stat-item">
+      <span class="stat-num">1993</span>
+      <span class="stat-label">Founded</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">33+</span>
+      <span class="stat-label">Years of Impact</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">6</span>
+      <span class="stat-label">Program Offerings</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">9</span>
+      <span class="stat-label">Weeks of Summer Camp</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">SE</span>
+      <span class="stat-label">Pennsylvania</span>
+    </div>
+  </div>
+
+  <!-- STORY SECTION -->
+  <div class="story-section" id="story">
+    <div class="story-image">
+      <div class="story-image-bg"></div>
+      <div class="story-image-overlay"></div>
+      <div class="story-image-text">
+        <p class="story-image-quote">"This place was built on love. We carry that forward every single day."</p>
+        <p class="story-image-attr">WCUPSA — Est. 1993</p>
+      </div>
+    </div>
+    <div class="story-content">
+      <p class="section-eyebrow">Our Story</p>
+      <h2 class="section-headline">A Legacy Carried Forward</h2>
+      <p class="section-body">
+        World Cup Sports Academy was born in 1993 out of a simple, powerful belief — that sport, when taught the right way, does something to a young person that nothing else can. It builds them.
+      </p>
+      <div class="story-divider"></div>
+      <p class="section-body">
+        For over three decades, WCUPSA has been a fixture in the Main Line community — a place where kids come for soccer and leave with something far greater: discipline, resilience, the confidence that comes from being truly challenged and truly supported at the same time.
+      </p>
+      <div class="story-divider"></div>
+      <p class="section-body">
+        Today, WCUPSA is in the hands of a passionate educator, coach, and lifelong servant of the game. A man who grew up breathing soccer, who has spent his career mentoring young people, and who inherited this place not as a transaction — but as an act of trust from a close friend who knew exactly who should carry this legacy forward.
+      </p>
+      <br/>
+      <a href="#mission" class="btn-primary" style="align-self: flex-start; background: var(--forest); border-color: var(--forest); color: var(--cream);">Read Our Mission</a>
+    </div>
+  </div>
+
+  <!-- LEGACY SECTION -->
+  <section class="legacy-section" id="legacy">
+    <p class="section-eyebrow">What We Believe</p>
+    <div class="legacy-line"></div>
+    <p class="legacy-quote">
+      The game is the teacher.<br/>
+      The field is the classroom.<br/>
+      The character they build here — <strong>they keep for life.</strong>
+    </p>
+    <div class="legacy-line" style="background: linear-gradient(to bottom, transparent, var(--wheat));"></div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section class="programs-section" id="programs">
+    <div class="programs-header">
+      <div>
+        <p class="section-eyebrow">What We Offer</p>
+        <h2 class="section-headline">Programs Built to<br/>Challenge Every Kid</h2>
+      </div>
+      <a href="#schedule" class="btn-primary" style="background: var(--forest); border-color: var(--forest); color: var(--cream); white-space: nowrap;">View 2026 Schedule</a>
+    </div>
+    <div class="programs-grid">
+      <a href="https://wcupsa.com/programs/world-cup-soccer.php" class="program-card">
+        <div class="program-card-bg"></div>
+        <span class="program-icon">⚽</span>
+        <span class="program-tag">Summer</span>
+        <div class="program-name">World Cup Soccer Camp</div>
+        <p class="program-desc">Our flagship program. Technical training, teamwork, and love of the game — delivered by coaches who know both.</p>
+        <span class="program-arrow">↗</span>
+      </a>
+      <a href="https://wcupsa.com/programs/survivor-nature.php" class="program-card">
+        <div class="program-card-bg"></div>
+        <span class="program-icon">🌲</span>
+        <span class="program-tag">9 Weeks · Mid June–Mid August</span>
+        <div class="program-name">Survivor Nature &amp; Hiking Camp</div>
+        <p class="program-desc">Trails, challenges, and the outdoors as a teacher. Kids discover what they're made of away from the screen.</p>
+        <span class="program-arrow">↗</span>
+      </a>
+      <a href="https://wcupsa.com/programs/preseason-soccer-boot.php" class="program-card">
+        <div class="program-card-bg"></div>
+        <span class="program-icon">🏃</span>
+        <span class="program-tag">Late August</span>
+        <div class="program-name">Youth Preseason Soccer Boot Camp</div>
+        <p class="program-desc">Serious preparation for serious players. Fitness, tactics, and the mindset to start the season ahead of everyone else.</p>
+        <span class="program-arrow">↗</span>
+      </a>
+      <a href="https://wcupsa.com/programs/spring-break-soccer.php" class="program-card">
+        <div class="program-card-bg"></div>
+        <span class="program-icon">🌸</span>
+        <span class="program-tag">Spring Break</span>
+        <div class="program-name">Spring Break Soccer Camp</div>
+        <p class="program-desc">A week of focused training when the season matters most. Keep the touch sharp and the love for the game alive.</p>
+        <span class="program-arrow">↗</span>
+      </a>
+      <a href="https://wcupsa.com/programs/juniors-soccer.php" class="program-card">
+        <div class="program-card-bg"></div>
+        <span class="program-icon">⭐</span>
+        <span class="program-tag">Ages 3–5 · Year Round</span>
+        <div class="program-name">World Cup Juniors Academy</div>
+        <p class="program-desc">Where it all starts. The earliest introduction to the ball, to the field, and to the feeling of belonging to something.</p>
+        <span class="program-arrow">↗</span>
+      </a>
+      <a href="https://wcupsa.com/programs/travel-team-camp.php" class="program-card">
+        <div class="program-card-bg"></div>
+        <span class="program-icon">🏆</span>
+        <span class="program-tag">Custom</span>
+        <div class="program-name">Customized Team Camps</div>
+        <p class="program-desc">Built around your team's specific needs. Bring us your squad and we'll build the week around where they need to grow.</p>
+        <span class="program-arrow">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- MISSION -->
+  <section class="mission-section" id="mission">
+    <div class="mission-sidebar">
+      <p class="section-eyebrow">Our Mission</p>
+      <h2 class="section-headline">More Than<br/>Sport. Character.</h2>
+      <p class="section-body">
+        WCUPSA is committed to using the power of sport to convey enduring life lessons — responsibility, leadership, respect, accountability, and teamwork — in a positive learning environment.
+      </p>
+      <div style="margin-top: 32px;">
+        <a href="#register" class="btn-primary" style="background: var(--earth); border-color: var(--earth);">Register Now</a>
+      </div>
+    </div>
+    <div class="mission-pillars">
+      <div class="mission-pillar">
+        <div class="mission-pillar-title">Develop Athletes of Every Level</div>
+        <div class="mission-pillar-body">From recreational through elite — we meet every kid where they are and build their skills, confidence, fitness, and sense of team. The goal is always improvement, never exclusion.</div>
+      </div>
+      <div class="mission-pillar">
+        <div class="mission-pillar-title">Coaches Who Are Educators First</div>
+        <div class="mission-pillar-body">Our staff are accomplished educators — notable not only for their athletic achievements but for their integrity and dedication to mentoring young people on and off the field.</div>
+      </div>
+      <div class="mission-pillar">
+        <div class="mission-pillar-title">Opportunity Across Every Discipline</div>
+        <div class="mission-pillar-body">Soccer, basketball, nature and hiking, baseball — we create and implement programming across disciplines because character is built in many arenas, not just one.</div>
+      </div>
+      <div class="mission-pillar">
+        <div class="mission-pillar-title">Life Lessons Woven Into Every Day</div>
+        <div class="mission-pillar-body">Critical life lessons are integrated into every curriculum. We don't just coach the sport — we develop the leader, the teammate, the person who shows up.</div>
+      </div>
+      <div class="mission-pillar">
+        <div class="mission-pillar-title">An Environment Where Kids Belong</div>
+        <div class="mission-pillar-body">Inclusive, positive, and built on mutual respect. Every child who walks through our gates should feel they belong — and leave knowing they're capable of more than they thought.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section class="schedule-section" id="schedule">
+    <p class="section-eyebrow">2026 Summer Schedule</p>
+    <h2 class="section-headline">Plan Your Summer</h2>
+    <p class="section-body">Registration for all 2026 programs is now open. Spots fill quickly — secure your child's place early.</p>
+    <table class="schedule-table">
+      <thead>
+        <tr>
+          <th>Week Of</th>
+          <th>Program</th>
+          <th>Type</th>
+          <th>Ages</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>June 15</td>
+          <td>Nature and Hiking Camp</td>
+          <td><span class="schedule-tag tag-nature">Nature</span></td>
+          <td>6–15</td>
+        </tr>
+        <tr>
+          <td>June 22</td>
+          <td>Nature and Hiking Camp</td>
+          <td><span class="schedule-tag tag-nature">Nature</span></td>
+          <td>6–15</td>
+        </tr>
+        <tr>
+          <td>June 29</td>
+          <td>Nature and Hiking Camp</td>
+          <td><span class="schedule-tag tag-nature">Nature</span></td>
+          <td>6–15</td>
+        </tr>
+        <tr>
+          <td>July 6</td>
+          <td>Nature and Hiking Camp</td>
+          <td><span class="schedule-tag tag-nature">Nature</span></td>
+          <td>6–15</td>
+        </tr>
+        <tr>
+          <td>July 13</td>
+          <td>Nature and Hiking Camp</td>
+          <td><span class="schedule-tag tag-nature">Nature</span></td>
+          <td>6–15</td>
+        </tr>
+        <tr>
+          <td>July 20</td>
+          <td>Nature and Hiking Camp</td>
+          <td><span class="schedule-tag tag-nature">Nature</span></td>
+          <td>6–15</td>
+        </tr>
+        <tr>
+          <td>July 27</td>
+          <td>Nature and Hiking Camp</td>
+          <td><span class="schedule-tag tag-nature">Nature</span></td>
+          <td>6–15</td>
+        </tr>
+        <tr>
+          <td>August 17</td>
+          <td>Team Camps</td>
+          <td><span class="schedule-tag tag-sports">Sports</span></td>
+          <td>Varies</td>
+        </tr>
+        <tr>
+          <td>August 24</td>
+          <td>Youth Preseason Soccer Boot Camp</td>
+          <td><span class="schedule-tag tag-soccer">Soccer</span></td>
+          <td>8–18</td>
+        </tr>
+        <tr>
+          <td>August 31</td>
+          <td>Youth Preseason Soccer Boot Camp</td>
+          <td><span class="schedule-tag tag-soccer">Soccer</span></td>
+          <td>8–18</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- REGISTER CTA -->
+  <section class="register-section" id="register">
+    <div>
+      <p class="section-eyebrow">Ready to Join</p>
+      <h2 class="section-headline">Register Your<br/>Athlete Today</h2>
+      <p class="section-body" style="margin-bottom: 32px;">
+        Questions? Reach out directly to Jake or Jeff — real people who will get back to you.
+      </p>
+      <div style="font-size: 14px; color: rgba(245,240,230,0.5); line-height: 2.2;">
+        <div>📧 <a href="mailto:jake@wcupsa.com" style="color: var(--wheat); text-decoration: none;">jake@wcupsa.com</a></div>
+        <div>📧 <a href="mailto:morris@wcupsa.com" style="color: var(--wheat); text-decoration: none;">morris@wcupsa.com</a></div>
+        <div>📞 <a href="tel:6107245833" style="color: var(--wheat); text-decoration: none;">610-724-5833</a></div>
+      </div>
+    </div>
+    <div>
+      <div class="register-form">
+        <div class="form-group">
+          <label class="form-label">Parent / Guardian Name</label>
+          <input class="form-input" type="text" placeholder="Your full name" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" type="email" placeholder="your@email.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input class="form-input" type="tel" placeholder="(610) 000-0000" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Program of Interest</label>
+          <select class="form-input">
+            <option value="">Select a program...</option>
+            <option>World Cup Soccer Camp</option>
+            <option>Survivor Nature &amp; Hiking Camp</option>
+            <option>Youth Preseason Soccer Boot Camp</option>
+            <option>Spring Break Soccer Camp</option>
+            <option>World Cup Juniors Academy</option>
+            <option>Customized Team Camp</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Child's Age</label>
+          <input class="form-input" type="number" placeholder="e.g. 10" min="3" max="18" />
+        </div>
+        <button class="btn-primary" style="margin-top: 8px; border: none; cursor: pointer; width: 100%; font-size: 14px;">
+          Request Information →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">World Cup Sports <span>Academy</span></div>
+        <p class="footer-tagline">Building Character Through Athletics.<br/>Southeastern Pennsylvania — Est. 1993.</p>
+        <div class="footer-contact">
+          <div><a href="mailto:jake@wcupsa.com">jake@wcupsa.com</a></div>
+          <div><a href="mailto:morris@wcupsa.com">morris@wcupsa.com</a></div>
+          <div><a href="tel:6107245833">610-724-5833</a></div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Programs</div>
+        <ul class="footer-links">
+          <li><a href="https://wcupsa.com/programs/world-cup-soccer.php">World Cup Soccer</a></li>
+          <li><a href="https://wcupsa.com/programs/survivor-nature.php">Nature &amp; Hiking</a></li>
+          <li><a href="https://wcupsa.com/programs/preseason-soccer-boot.php">Soccer Boot Camp</a></li>
+          <li><a href="https://wcupsa.com/programs/spring-break-soccer.php">Spring Break Camp</a></li>
+          <li><a href="https://wcupsa.com/programs/juniors-soccer.php">Juniors Academy</a></li>
+          <li><a href="https://wcupsa.com/programs/travel-team-camp.php">Team Camps</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Information</div>
+        <ul class="footer-links">
+          <li><a href="https://wcupsa.com/about/">About WCUPSA</a></li>
+          <li><a href="https://wcupsa.com/about/staff.php">Our Staff</a></li>
+          <li><a href="https://wcupsa.com/about/directions.php">Directions</a></li>
+          <li><a href="https://wcupsa.com/about/important-docs.php">Important Documents</a></li>
+          <li><a href="https://wcupsa.com/about/refunds.php">Cancellations &amp; Refunds</a></li>
+          <li><a href="https://wcupsa.com/about/contact.php">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© World Cup Sports Academy 2002–2026. All rights reserved.</span>
+      <span class="footer-est">Est. 1993 — Southeastern Pennsylvania</span>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll behavior
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 60) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+
+    // Smooth reveal on scroll
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.program-card, .mission-pillar, .stat-item').forEach(function(el) {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
